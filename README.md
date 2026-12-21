@@ -23,6 +23,9 @@ O site foi criado com foco em uma experiência moderna, clara e acessível, comb
 - Assistente virtual com pré-atendimento inteligente
 - Encaminhamento para atendimento humano pelo WhatsApp
 - Notificação de solicitações por e-mail via FormSubmit
+- API preparada para Cloudflare Workers
+- Painel administrativo de conversas
+- Integração preparada para WhatsApp Cloud API da Meta
 
 ## Tecnologias utilizadas
 

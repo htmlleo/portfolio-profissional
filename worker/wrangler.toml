@@ -1,0 +1,10 @@
+name = "leonardo-portfolio-api"
+main = "worker.js"
+compatibility_date = "2026-12-21"
+
+[vars]
+ALLOWED_ORIGIN = "https://htmlleo.github.io"
+
+[[kv_namespaces]]
+binding = "PORTFOLIO_KV"
+id = "SUBSTITUA_PELA_KV_ID"

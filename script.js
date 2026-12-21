@@ -173,6 +173,25 @@ async function notifyLeonardo(message) {
 
 function botReply(message) {
   const text = message.toLowerCase();
+  const workerUrl = (localStorage.getItem("portfolio-worker-url") || "").replace(/\/$/, "");
+  if (workerUrl) {
+    fetch(`${workerUrl}/api/chat`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        sessionId: localStorage.getItem("portfolio-chat-session") || crypto.randomUUID(),
+        name: "Visitante",
+        message
+      })
+    }).then(response => response.json()).then(data => {
+      if (data.sessionId) localStorage.setItem("portfolio-chat-session", data.sessionId);
+      addBotMessage(data.reply || "Não foi possível processar sua mensagem agora.");
+      if (data.handoff) setTimeout(addHandoffMessage, 350);
+    }).catch(() => {
+      addBotMessage("Não foi possível conectar ao atendimento inteligente. Use o botão para falar no WhatsApp.");
+    });
+    return;
+  }
   if (/whatsapp|contato|humano|pessoa|real|conversar|falar/.test(text)) {
     addBotMessage("Posso encaminhar sua solicitação ao Leonardo agora.");
     notifyLeonardo(message);

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de Atendimento | Leonardo Alves</title>
+  <style>
+    :root{--ink:#07111f;--panel:#0d1a2b;--lime:#bbf246;--muted:#94a1b2}*{box-sizing:border-box}body{margin:0;background:var(--ink);color:#fff;font-family:Arial,sans-serif}.wrap{max-width:1050px;margin:auto;padding:40px 20px}.top{display:flex;justify-content:space-between;align-items:center}.top h1{margin:0;font-size:28px}.top span{color:var(--lime)}.login,.panel{margin-top:30px;padding:24px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:var(--panel)}.hidden{display:none}.login input,.login button{height:46px;border-radius:6px}.login input{width:100%;margin-bottom:10px;padding:0 12px;border:1px solid rgba(255,255,255,.14);background:#07111f;color:#fff}.login button,.refresh{height:42px;padding:0 16px;border:0;border-radius:6px;background:var(--lime);color:var(--ink);font-weight:800;cursor:pointer}.conversations{display:grid;gap:12px;margin-top:20px}.conversation{padding:16px;border:1px solid rgba(255,255,255,.12);border-radius:8px}.conversation header{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.conversation p{line-height:1.6}.badge{color:var(--lime)}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top"><h1>Painel <span>de Atendimento</span></h1><button class="refresh hidden" id="refresh">Atualizar</button></div>
+    <form class="login" id="login">
+      <p>Acesse com a chave secreta configurada no Cloudflare Worker.</p>
+      <input id="secret" type="password" autocomplete="current-password" placeholder="Chave secreta do painel" required>
+      <button type="submit">Entrar</button>
+    </form>
+    <section class="panel hidden" id="panel">
+      <div class="badge" id="status">Conectado</div>
+      <div class="conversations" id="conversations"></div>
+    </section>
+  </main>
+  <script>
+    const login=document.querySelector('#login'), secret=document.querySelector('#secret');
+    const panel=document.querySelector('#panel'), refresh=document.querySelector('#refresh'), conversations=document.querySelector('#conversations');
+    let workerUrl='';
+    async function load(){
+      const response=await fetch(workerUrl+'/api/conversations',{headers:{'Authorization':'Bearer '+secret.value}});
+      if(!response.ok) throw new Error('Não autorizado');
+      const items=await response.json();
+      conversations.innerHTML=items.length?items.map(item=>`<article class="conversation"><header><strong>${escapeHtml(item.name||'Visitante')}</strong><span>${escapeHtml(item.createdAt)}</span></header><p>${escapeHtml(item.summary||item.lastMessage||'Nova conversa')}</p><small>Solicitações humanas: ${item.handoff?1:0}</small></article>`).join(''):'<p>Nenhuma conversa recebida ainda.</p>';
+    }
+    function escapeHtml(value){const el=document.createElement('span');el.textContent=String(value);return el.innerHTML}
+    login.addEventListener('submit',async event=>{event.preventDefault();workerUrl=localStorage.getItem('portfolio-worker-url')||prompt('URL do Cloudflare Worker, ex.: https://portfolio-api.workers.dev');if(!workerUrl)return;localStorage.setItem('portfolio-worker-url',workerUrl.replace(/\/$/,''));try{await load();login.classList.add('hidden');panel.classList.remove('hidden');refresh.classList.remove('hidden')}catch(error){alert(error.message)}});
+    refresh.addEventListener('click',()=>load().catch(error=>alert(error.message)));
+  </script>
+</body>
+</html>
