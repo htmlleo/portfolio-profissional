@@ -20,6 +20,9 @@ O site foi criado com foco em uma experiência moderna, clara e acessível, comb
 - Habilidades técnicas
 - Currículo em PDF para download
 - Informações de contato
+- Assistente virtual com pré-atendimento inteligente
+- Encaminhamento para atendimento humano pelo WhatsApp
+- Notificação de solicitações por e-mail via FormSubmit
 
 ## Tecnologias utilizadas
 
@@ -30,6 +33,7 @@ O site foi criado com foco em uma experiência moderna, clara e acessível, comb
 - SVG e CSS para elementos gráficos
 - Git e GitHub
 - GitHub Pages
+- FormSubmit para notificações de atendimento
 
 ## Ferramentas de apoio utilizadas no projeto
 

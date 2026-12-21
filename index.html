@@ -174,6 +174,31 @@
     <p>© 2026 · Umuarama, PR</p>
     <a href="https://github.com/htmlleo" target="_blank" rel="noreferrer">GitHub ↗</a>
   </footer>
+  <button class="chat-launcher" type="button" aria-label="Abrir atendimento">
+    <span class="chat-launcher-icon">✦</span>
+    <span class="chat-launcher-text">Posso ajudar?</span>
+  </button>
+  <aside class="chat-widget" aria-label="Assistente virtual" aria-hidden="true">
+    <header class="chat-header">
+      <div class="chat-avatar">LA<span></span></div>
+      <div>
+        <strong>Assistente de Leonardo</strong>
+        <small><i></i> Atendimento inteligente</small>
+      </div>
+      <button class="chat-close" type="button" aria-label="Fechar chat">×</button>
+    </header>
+    <div class="chat-messages" aria-live="polite"></div>
+    <div class="chat-quick-actions">
+      <button type="button" data-message="Quais são suas habilidades?">Habilidades</button>
+      <button type="button" data-message="Conte sobre o projeto FOX ERP">Projeto FOX ERP</button>
+      <button type="button" data-message="Quero falar com Leonardo">Falar comigo</button>
+    </div>
+    <form class="chat-form">
+      <label class="sr-only" for="chat-input">Digite sua mensagem</label>
+      <input id="chat-input" name="message" autocomplete="off" placeholder="Digite sua mensagem..." maxlength="500">
+      <button type="submit" aria-label="Enviar mensagem">➤</button>
+    </form>
+  </aside>
   <script src="script.js"></script>
 </body>
 </html>
